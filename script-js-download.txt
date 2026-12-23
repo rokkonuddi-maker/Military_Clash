@@ -1,0 +1,224 @@
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+const fmt = (value) => value === null || value === undefined || value === ""
+  ? "Not available"
+  : Number(value).toLocaleString("en-US");
+
+// Escape all values inserted into HTML. This prevents markup in editable JSON
+// records from being interpreted as executable HTML.
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+// Only allow secure external links from the data files.
+function safeHttpUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+let countries = [];
+let equipment = [];
+
+async function loadData() {
+  try {
+    const [countryResponse, equipmentResponse] = await Promise.all([
+      fetch("data/countries.json"),
+      fetch("data/equipment.json")
+    ]);
+    if (!countryResponse.ok || !equipmentResponse.ok) {
+      throw new Error("The country or equipment JSON file could not be loaded.");
+    }
+
+    const [countryData, equipmentData] = await Promise.all([
+      countryResponse.json(), equipmentResponse.json()
+    ]);
+    if (!Array.isArray(countryData) || !Array.isArray(equipmentData)) {
+      throw new Error("The JSON data must contain arrays of records.");
+    }
+
+    countries = countryData;
+    equipment = equipmentData;
+    render();
+  } catch (error) {
+    console.error("Military Clash data loading error:", error);
+    $("directory").innerHTML = `<p class="empty">Website data could not be loaded. Check that data/countries.json and data/equipment.json were uploaded correctly. ${escapeHTML(error.message)}</p>`;
+    $("eqList").innerHTML = `<p class="empty">Equipment data is currently unavailable.</p>`;
+  }
+}
+
+function sourceLink(record) {
+  if (!record || typeof record !== "object") return "";
+  const url = safeHttpUrl(record.sourceUrl);
+  if (!url) return `<div class="source">Source link unavailable.</div>`;
+  return `<div class="source">Source: <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(record.sourceName || "Original source")}</a> · ${escapeHTML(record.year || "Year not stated")}</div>`;
+}
+
+function render() {
+  $("year").textContent = new Date().getFullYear();
+  const regions = [...new Set(countries.map((country) => country.region).filter(Boolean))].sort();
+  $("region").innerHTML = '<option value="">All regions</option>' +
+    regions.map((region) => `<option value="${escapeHTML(region)}">${escapeHTML(region)}</option>`).join("");
+
+  $("a").innerHTML = countries.map((country) =>
+    `<option value="${escapeHTML(country.code)}">${escapeHTML(country.name)}</option>`).join("");
+  $("b").innerHTML = $("a").innerHTML;
+  if (countries.length > 1) $("b").selectedIndex = 1;
+
+  const categories = [...new Set(equipment.map((item) => item.category).filter(Boolean))].sort();
+  $("eqCat").innerHTML = '<option value="">All categories</option>' +
+    categories.map((category) => `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`).join("");
+
+  $("featured").innerHTML = [
+    ["COUNTRY PROFILES", countries.length, "Curated country records"],
+    ["EQUIPMENT ENTRIES", equipment.length, "Selected public platform references"],
+    ["DATA STANDARD", "SOURCE FIRST", "Unknown values are not fabricated"]
+  ].map(([label, value, description]) =>
+    `<article class="stat"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value)}</strong><p>${escapeHTML(description)}</p></article>`
+  ).join("");
+
+  drawCountries();
+  drawEquipment();
+  compare();
+}
+
+function drawCountries() {
+  const query = $("filter").value.trim().toLowerCase();
+  const region = $("region").value;
+  const list = countries.filter((country) =>
+    `${country.name || ""} ${country.region || ""}`.toLowerCase().includes(query) &&
+    (!region || country.region === region)
+  );
+
+  $("directory").innerHTML = list.length ? list.map((country) =>
+    `<button class="country-card" type="button" data-country="${escapeHTML(country.code)}"><span class="flag">${escapeHTML(country.flag || "")}</span><h3>${escapeHTML(country.name)}</h3><p>${escapeHTML(country.region || "Region not stated")}</p><span class="tag">VIEW COUNTRY PROFILE ↗</span></button>`
+  ).join("") : '<p class="empty">No matching country records.</p>';
+
+  document.querySelectorAll("[data-country]").forEach((button) => {
+    button.addEventListener("click", () => showProfile(button.dataset.country));
+  });
+}
+
+function showProfile(code) {
+  const country = countries.find((item) => item.code === code);
+  if (!country) return;
+
+  const metrics = [
+    ["Defence expenditure", country.defenceExpenditure],
+    ["Active personnel", country.activePersonnel],
+    ["Reserve personnel", country.reservePersonnel]
+  ];
+  $("profile").innerHTML = `
+    <article class="profile-card">
+      <div class="eyebrow">COUNTRY PROFILE / ${escapeHTML(country.code)}</div>
+      <h2>${escapeHTML(country.flag || "")} ${escapeHTML(country.name).toUpperCase()}</h2>
+      <p>${escapeHTML(country.summary || "No profile summary has been added.")}</p>
+      <table class="compare-table"><thead><tr><th>METRIC</th><th>VALUE</th></tr></thead>
+      <tbody>${metrics.map(([label, record]) =>
+        `<tr><td>${escapeHTML(label)}</td><td>${fmt(record?.value)}</td></tr>`
+      ).join("")}</tbody></table>
+      ${metrics.map(([, record]) => sourceLink(record)).join("")}
+      <p class="source">Region: ${escapeHTML(country.region || "Not stated")} · Last reviewed: ${escapeHTML(country.lastReviewed || "Not stated")}</p>
+    </article>`;
+}
+
+function compare() {
+  const countryA = countries.find((country) => country.code === $("a").value);
+  const countryB = countries.find((country) => country.code === $("b").value);
+  if (!countryA || !countryB) {
+    $("comparison").innerHTML = '<p class="empty">Add at least one country record to enable comparison.</p>';
+    return;
+  }
+
+  const fields = [
+    ["Defence expenditure", "defenceExpenditure"],
+    ["Active personnel", "activePersonnel"],
+    ["Reserve personnel", "reservePersonnel"]
+  ];
+  $("comparison").innerHTML = `
+    <table class="compare-table"><thead><tr><th>METRIC</th>
+    <th>${escapeHTML(countryA.flag || "")} ${escapeHTML(countryA.name)}</th>
+    <th>${escapeHTML(countryB.flag || "")} ${escapeHTML(countryB.name)}</th></tr></thead>
+    <tbody>${fields.map(([label, key]) =>
+      `<tr><td>${escapeHTML(label)}</td><td>${fmt(countryA[key]?.value)}</td><td>${fmt(countryB[key]?.value)}</td></tr>`
+    ).join("")}</tbody></table>
+    <p class="source">Only sourced values are displayed. Values are shown side by side; this tool does not calculate an overall military ranking.</p>`;
+}
+
+function showEquipment(index) {
+  const item = equipment[index];
+  if (!item) return;
+  const url = safeHttpUrl(item.sourceUrl);
+  $("eqDetail").innerHTML = `
+    <article class="profile-card"><div class="eyebrow">EQUIPMENT REFERENCE</div>
+    <h2>${escapeHTML(item.name)}</h2><p>${escapeHTML(item.description || "No description has been added.")}</p>
+    <p class="source">Category: ${escapeHTML(item.category || "Not stated")} · Origin: ${escapeHTML(item.origin || "Not stated")} · Manufacturer: ${escapeHTML(item.manufacturer || "Not stated")}</p>
+    ${url ? `<p class="source">Further reading: <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.sourceName || "Source")}</a></p>` : "<p class=\"source\">No verified source link is available for this entry.</p>"}
+    </article>`;
+}
+
+function drawEquipment() {
+  const query = $("eqSearch").value.trim().toLowerCase();
+  const category = $("eqCat").value;
+  const matches = equipment.map((item, index) => ({ item, index })).filter(({ item }) =>
+    `${item.name || ""} ${item.category || ""} ${item.origin || ""} ${item.manufacturer || ""}`.toLowerCase().includes(query) &&
+    (!category || item.category === category)
+  );
+
+  $("eqList").innerHTML = matches.length ? matches.map(({ item, index }) =>
+    `<article class="equipment-card"><span class="label">${escapeHTML(item.category || "Uncategorised")}</span><h3>${escapeHTML(item.name)}</h3><p>${escapeHTML(item.origin || "Origin not stated")} · ${escapeHTML(item.manufacturer || "Manufacturer not stated")}</p><button class="mini-btn" type="button" data-eq="${index}">VIEW DETAILS ↗</button></article>`
+  ).join("") : '<p class="empty">No equipment matches your search.</p>';
+
+  document.querySelectorAll("[data-eq]").forEach((button) => {
+    button.addEventListener("click", () => showEquipment(Number(button.dataset.eq)));
+  });
+}
+
+$("filter").addEventListener("input", drawCountries);
+$("region").addEventListener("change", drawCountries);
+$("a").addEventListener("change", compare);
+$("b").addEventListener("change", compare);
+$("eqSearch").addEventListener("input", drawEquipment);
+$("eqCat").addEventListener("change", drawEquipment);
+
+$("searchForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const query = $("q").value.trim().toLowerCase();
+  if (!query) return;
+
+  const country = countries.find((item) => (item.name || "").toLowerCase().includes(query));
+  const equipmentMatches = equipment.map((item, index) => ({ item, index })).filter(({ item }) =>
+    `${item.name || ""} ${item.category || ""} ${item.manufacturer || ""}`.toLowerCase().includes(query)
+  );
+  let html = "";
+  if (country) html += `<button class="mini-btn" type="button" data-go-country="${escapeHTML(country.code)}">COUNTRY: ${escapeHTML(country.name)} ↗</button> `;
+  if (equipmentMatches.length) {
+    html += equipmentMatches.map(({ item, index }) =>
+      `<button class="mini-btn" type="button" data-go-equipment="${index}">${escapeHTML(item.name)} ↗</button> `
+    ).join("");
+  }
+  $("results").innerHTML = html || '<p class="source">No match in the current local database. Try a country name or equipment model.</p>';
+
+  const countryButton = document.querySelector("[data-go-country]");
+  if (countryButton) countryButton.addEventListener("click", () => {
+    showProfile(countryButton.dataset.goCountry);
+    $("countries").scrollIntoView({ behavior: "smooth" });
+  });
+  document.querySelectorAll("[data-go-equipment]").forEach((button) => button.addEventListener("click", () => {
+    showEquipment(Number(button.dataset.goEquipment));
+    $("equipment").scrollIntoView({ behavior: "smooth" });
+  }));
+});
+
+$("menu").addEventListener("click", () => {
+  const isOpen = $("nav").classList.toggle("open");
+  $("menu").setAttribute("aria-expanded", String(isOpen));
+});
+
+loadData();
