@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Military Clash | Global Defence Intelligence & Analysis</title>
+<meta name="description" content="Explore sourced defence data, country profiles, military equipment and comparative analysis from Military Clash by Bengali Boy.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#0a111b">
+<link rel="canonical" href="https://rokkonuddi-maker.github.io/military-clashbd/">
+<meta property="og:type" content="website"><meta property="og:title" content="Military Clash | Defence Intelligence">
+<meta property="og:description" content="Sourced military information, country profiles and defence analysis.">
+<meta property="og:url" content="https://rokkonuddi-maker.github.io/military-clashbd/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Military Clash by Bengali Boy","url":"https://rokkonuddi-maker.github.io/military-clashbd/","description":"Independent defence information and analysis platform."}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap navwrap">
+<a class="brand" href="#home"><span class="brandmark">MC</span><span><b>MILITARY CLASH</b><small>BY BENGALI BOY / OPEN SOURCE DEFENCE</small></span></a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav">MENU</button>
+<nav id="nav"><a href="#overview">Overview</a><a href="#countries">Countries</a><a href="#compare">Compare</a><a href="#equipment">Equipment</a><a href="#methodology">Methodology</a></nav>
+</div></header>
+<main id="main">
+<section class="hero" id="home"><div class="wrap hero-inner">
+<div class="eyebrow"><i></i> INDEPENDENT DEFENCE RESEARCH • OPEN SOURCES</div>
+<h1>UNDERSTANDING<br><em>GLOBAL MILITARY POWER</em></h1>
+<p class="lead">Explore defence institutions, equipment and publicly documented military data — with sources, context and clear uncertainty.</p>
+<form id="searchForm" class="searchbar"><span>⌕</span><input id="q" type="search" placeholder="Search countries or equipment..." aria-label="Search countries or equipment"><button>SEARCH</button></form>
+<div id="results" class="search-results" aria-live="polite"></div>
+<div class="hero-foot"><span>OSINT REFERENCE DESK</span><span>DATA QUALITY FIRST / NO UNSOURCED RANKINGS</span></div>
+</div></section>
+<section class="ticker"><div class="wrap ticker-inner"><span class="live-dot"></span> RESEARCH DESK <b>PUBLICLY AVAILABLE INFORMATION</b><span class="ticker-note">Figures vary by source, definition and reporting year.</span></div></section>
+<section id="overview" class="section"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">01 / PLATFORM OVERVIEW</div><h2>DEFENCE <em>AT A GLANCE</em></h2></div><p>Browse a curated starter dataset. Missing figures are intentionally left blank rather than estimated.</p></div>
+<div id="featured" class="stats-grid"></div>
+</div></section>
+<section id="countries" class="section alt"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">02 / COUNTRY INTELLIGENCE</div><h2>COUNTRY <em>DATABASE</em></h2></div><p>Country records include sourced fields only. Select a profile to inspect available information.</p></div>
+<div class="toolbar"><input id="filter" type="search" placeholder="Filter countries..." aria-label="Filter countries"><select id="region" aria-label="Filter by region"><option value="">All regions</option></select></div>
+<div id="directory" class="country-grid"></div><div id="profile" aria-live="polite"></div>
+</div></section>
+<section id="compare" class="section"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">03 / COMPARATIVE DESK</div><h2>COMPARE <em>COUNTRIES</em></h2></div><p>Compare available fields side by side. A blank field means no verified value is supplied in this dataset.</p></div>
+<div class="compare-select"><label>COUNTRY A<select id="a"></select></label><span class="versus">VS</span><label>COUNTRY B<select id="b"></select></label></div><div id="comparison"></div>
+</div></section>
+<section id="equipment" class="section alt"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">04 / PLATFORM & SYSTEMS</div><h2>EQUIPMENT <em>LIBRARY</em></h2></div><p>Reference catalogue of selected platforms. Entries describe general public information, not operational guidance.</p></div>
+<div class="toolbar"><input id="eqSearch" type="search" placeholder="Search equipment, maker or origin..." aria-label="Search equipment"><select id="eqCat"><option value="">All categories</option></select></div>
+<div id="eqList" class="equipment-grid"></div><div id="eqDetail" aria-live="polite"></div>
+</div></section>
+<section id="methodology" class="section"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">05 / EDITORIAL STANDARD</div><h2>SOURCES & <em>METHODOLOGY</em></h2></div><p>Military data is difficult to compare. This platform prioritises traceability over false precision.</p></div>
+<div class="method-grid"><article class="panel"><b>01 — SOURCE FIRST</b><p>Every numeric country metric must carry a source, reporting year and definition before publication.</p></article><article class="panel"><b>02 — NO FALSE PRECISION</b><p>Estimates, official figures and third-party assessments are not interchangeable. Unknown values remain unavailable.</p></article><article class="panel"><b>03 — CONTEXT MATTERS</b><p>Budgets, personnel and inventories use different accounting rules. They should not be treated as a single measure of capability.</p></article></div>
+<p class="disclaimer">Editorial note: this is an independent open-source reference project, not an official government or military publication. Data may be incomplete or outdated. Always consult the linked original source.</p>
+</div></section>
+</main>
+<footer><div class="wrap footer-inner"><div><b>MILITARY CLASH</b><p>By Bengali Boy · Independent defence information</p></div><div><a href="#home">Back to top ↑</a><p>© <span id="year"></span> Military Clash. Built for the open web.</p></div></div></footer>
+<script src="script.js" defer></script>
+</body></html>

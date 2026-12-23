@@ -1,0 +1,29 @@
+[
+  {
+    "name": "F-16 Fighting Falcon",
+    "category": "Fighter aircraft",
+    "origin": "United States",
+    "manufacturer": "General Dynamics / Lockheed Martin",
+    "description": "A multirole fighter aircraft family developed in the United States and operated by multiple air forces.",
+    "sourceName": "US Air Force fact sheet",
+    "sourceUrl": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104505/f-16-fighting-falcon/"
+  },
+  {
+    "name": "C-130 Hercules",
+    "category": "Transport aircraft",
+    "origin": "United States",
+    "manufacturer": "Lockheed Martin",
+    "description": "A military transport aircraft family used for airlift and a range of support missions.",
+    "sourceName": "US Air Force fact sheet",
+    "sourceUrl": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104516/c-130-hercules/"
+  },
+  {
+    "name": "T-90",
+    "category": "Main battle tank",
+    "origin": "Russia",
+    "manufacturer": "Uralvagonzavod",
+    "description": "A Russian main battle tank family derived from the T-72 design lineage.",
+    "sourceName": "Encyclopaedia Britannica",
+    "sourceUrl": "https://www.britannica.com/technology/T-90"
+  }
+]

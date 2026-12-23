@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Bangladesh",
+    "code": "BD",
+    "flag": "🇧🇩",
+    "region": "South Asia",
+    "summary": "A South Asian state with land, maritime and air defence institutions. This starter profile intentionally avoids unsourced inventory claims.",
+    "defenceExpenditure": null,
+    "activePersonnel": null,
+    "reservePersonnel": null,
+    "lastReviewed": "23 December 2026"
+  },
+  {
+    "name": "China",
+    "code": "CN",
+    "flag": "🇨🇳",
+    "region": "East Asia",
+    "summary": "A major East Asian state with extensive land, maritime, air, missile and space-related defence institutions. Numeric fields are withheld until source records are verified.",
+    "defenceExpenditure": null,
+    "activePersonnel": null,
+    "reservePersonnel": null,
+    "lastReviewed": "23 December 2026"
+  },
+  {
+    "name": "India",
+    "code": "IN",
+    "flag": "🇮🇳",
+    "region": "South Asia",
+    "summary": "A South Asian state with army, navy and air force institutions and a broad domestic defence-industrial base. Numeric fields are withheld pending source verification.",
+    "defenceExpenditure": null,
+    "activePersonnel": null,
+    "reservePersonnel": null,
+    "lastReviewed": "23 December 2026"
+  },
+  {
+    "name": "Pakistan",
+    "code": "PK",
+    "flag": "🇵🇰",
+    "region": "South Asia",
+    "summary": "A South Asian state with army, navy and air force institutions. Numeric fields are withheld pending source verification.",
+    "defenceExpenditure": null,
+    "activePersonnel": null,
+    "reservePersonnel": null,
+    "lastReviewed": "23 December 2026"
+  },
+  {
+    "name": "United States",
+    "code": "US",
+    "flag": "🇺🇸",
+    "region": "North America",
+    "summary": "A North American state with globally deployed military capabilities and a large defence-industrial ecosystem. Numeric fields are withheld pending source verification.",
+    "defenceExpenditure": null,
+    "activePersonnel": null,
+    "reservePersonnel": null,
+    "lastReviewed": "23 December 2026"
+  }
+]
